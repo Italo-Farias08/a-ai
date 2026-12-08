@@ -86,6 +86,15 @@ button{cursor:pointer;border:0;background:none}
 .btn-add{background:var(--banana);color:var(--baga);font-weight:600;padding:8px 18px;border-radius:999px;transition:transform .12s}
 .btn-add:active{transform:scale(.94)}
 
+.insta{margin-top:56px}
+.insta-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--baga);color:var(--papel);border-radius:28px;padding:32px 36px;box-shadow:0 20px 40px -24px rgba(43,16,56,.55)}
+.insta-texto h2{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 8px;color:var(--papel)}
+.insta-texto p{font-size:16px;max-width:460px;color:rgba(255,252,247,.82)}
+.btn-insta{flex:none;display:inline-flex;align-items:center;gap:10px;background:var(--banana);color:var(--baga);font-weight:800;font-size:17px;padding:15px 28px;border-radius:999px;text-decoration:none;transition:transform .12s}
+.btn-insta:hover{transform:translateY(-2px)}
+.btn-insta:active{transform:scale(.96)}
+.btn-insta svg{width:22px;height:22px;flex:none}
+
 .barra-mobile{display:none}
 
 .fundo{position:fixed;inset:0;background:rgba(43,16,56,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
@@ -199,6 +208,9 @@ legend{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
   .btn-principal{padding:14px 26px}
   .cardapio{padding:40px 20px calc(110px + env(safe-area-inset-bottom))}
   .lista{grid-template-columns:1fr}
+  .insta{margin-top:40px}
+  .insta-card{flex-direction:column;align-items:flex-start;gap:20px;padding:26px 22px;border-radius:24px}
+  .btn-insta{width:100%;justify-content:center}
   .btn-carrinho{display:none}
   .barra-mobile{display:flex;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;background:var(--baga);color:var(--papel);padding:15px 22px;border-radius:999px;justify-content:space-between;align-items:center;font-weight:600;box-shadow:0 8px 24px rgba(43,16,56,.35)}
   .barra-mobile b{color:var(--banana)}
@@ -293,6 +305,19 @@ legend{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
   <p class="sub">Todos os nossos açaís têm 300 ml. Toque em Adicionar para colocar no carrinho.</p>
   <div class="abas" id="abas" role="tablist"></div>
   <div class="lista" id="lista"></div>
+
+  <section class="insta" aria-label="Instagram da Açai Flash">
+    <div class="insta-card">
+      <div class="insta-texto">
+        <h2>Siga a Açai Flash no Instagram</h2>
+        <p>Veja os sabores novos, as promoções e os bastidores dos nossos açaís em primeira mão.</p>
+      </div>
+      <a class="btn-insta" id="linkInsta" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Seguir no Instagram
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer class="rodape">
@@ -406,6 +431,7 @@ legend{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
 
 <script>
 const numeroWhatsapp = "5581993739359";
+const linkInstagram = "https://www.instagram.com/acaiflash.oficial?fqnt=MWF6bzh1NTFnYTg0bA%3D%3D&utm_source=qr";
 const valorMinimoPromocao = 27;
 const descontoEntrega = 5;
 
@@ -454,17 +480,17 @@ function calcularTaxa(subtotal, entrega, nomeBairro) {
 }
 
 const produtos = [
-  { id: 1, categoria: "Açaí", nome: "Açaí Tradicional 300 ml", descricao: "Açaí cremoso, com aquele sabor clássico e irresistível.", preco: 11.99, imagem: "img/acai-tradicional.png" },
+  { id: 1, categoria: "Açaí", nome: "Açaí Tradicional 300 ml", descricao: "Açaí cremoso, com aquele sabor clássico e irresistível.", preco: 11.99, imagem: "img/vermelhos/tradicionalred.png" },
 
-  { id: 2, categoria: "Açaí", nome: "Mousse de Morango 300 ml", descricao: "Açaí cremoso com um delicioso recheio de mousse de morango.", preco: 14.99, imagem: "img/mousse-morango.png" },
+  { id: 2, categoria: "Açaí", nome: "Mousse de Morango 300 ml", descricao: "Açaí cremoso com um delicioso recheio de mousse de morango.", preco: 14.99, imagem: "img/vermelhos/morangored.png" },
 
-  { id: 3, categoria: "Açaí", nome: "Mousse de Maracujá 300 ml", descricao: "Açaí cremoso com um recheio especial de mousse de maracujá.", preco: 14.99, imagem: "img/mousse-maracuja.png" },
+  { id: 3, categoria: "Açaí", nome: "Mousse de Maracujá 300 ml", descricao: "Açaí cremoso com um recheio especial de mousse de maracujá.", preco: 14.99, imagem: "img/vermelhos/maracujared.png" },
 
-  { id: 4, categoria: "Açaí", nome: "Açaí com Ovomaltine 300 ml", descricao: ".Açaí cremoso com um delicioso creme de Ovomaltine.", preco: 16.99, imagem: "img/acai-ovomaltine.png" },
+  { id: 4, categoria: "Açaí", nome: "Açaí com Ovomaltine 300 ml", descricao: ".Açaí cremoso com um delicioso creme de Ovomaltine.", preco: 16.99, imagem: "img/vermelhos/maltinered.png" },
 
-  { id: 5, categoria: "Açaí", nome: "Açaí com Ninho e Nutella 300 ml", descricao: "Açaí cremoso com a combinação irresistível de Leite Ninho e Nutella.", preco: 16.99, imagem: "img/acai-nutella.png" },
+  { id: 5, categoria: "Açaí", nome: "Açaí com Ninho e Nutella 300 ml", descricao: "Açaí cremoso com a combinação irresistível de Leite Ninho e Nutella.", preco: 16.99, imagem: "img/vermelhos/nutellared.png" },
 
-    { id: 6, categoria: "Açaí", nome: "Creme de Oreo 300 ml", descricao: "Creme super cremoso de Oreo, com pedacinhos crocantes de biscoito.", preco: 16.99, imagem: "img/vermelhos/oreo.png" }
+  { id: 6, categoria: "Açaí", nome: "Creme de Oreo 300 ml", descricao: "Creme super cremoso de Oreo, com pedacinhos crocantes de biscoito.", preco: 16.99, imagem: "img/vermelhos/oreo.png" }
 ];
 
 const categorias = [...new Set(produtos.map(p => p.categoria))];
@@ -756,6 +782,8 @@ $("fundo").addEventListener("click", fecharGaveta);
 $("enviar").addEventListener("click", enviarPedido);
 document.addEventListener("keydown", e => { if (e.key === "Escape") fecharGaveta(); });
 
+$("linkInsta").href = linkInstagram;
+
 preencherBairros();
 
 const destaque = produtos.find(p => p.id === 5);
@@ -779,6 +807,7 @@ atualizarCarrinho();
   [".faixa", 0],
   [".cardapio h2", 0],
   [".cardapio .sub", 0.08],
+  [".insta", 0],
   [".rodape", 0]
 ].forEach(([seletor, atraso]) => {
   const el = document.querySelector(seletor);
