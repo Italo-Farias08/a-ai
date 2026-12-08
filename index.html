@@ -265,7 +265,7 @@ legend{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
   <div class="destaque">
     <span class="selo">★ Mais pedido da casa</span>
     <div class="destaque-foto">
-      <img src="img/acai-nutella.png" alt="Açaí com Ninho e Nutella" onerror="this.remove()">
+      <img src="img/vermelhos/principal.png" alt="Açaí com Ninho e Nutella" onerror="this.remove()">
     </div>
     <svg class="santa" viewBox="0 0 200 290" aria-hidden="true"><rect x="72" y="236" width="22" height="30" fill="#A81F31"/><rect x="106" y="236" width="22" height="30" fill="#A81F31"/><rect x="64" y="262" width="34" height="22" rx="9" fill="#2B1038"/><rect x="102" y="262" width="34" height="22" rx="9" fill="#2B1038"/><rect x="68" y="256" width="26" height="9" rx="4.5" fill="#fff"/><rect x="106" y="256" width="26" height="9" rx="4.5" fill="#fff"/><path d="M58 150Q58 126 100 126Q142 126 142 150L150 236L50 236Z" fill="#C8283B"/><rect x="95" y="140" width="10" height="96" rx="5" fill="#fff"/><rect x="46" y="226" width="108" height="14" rx="7" fill="#fff"/><rect x="54" y="188" width="92" height="14" fill="#2B1038"/><rect x="89" y="184" width="22" height="22" rx="3" fill="#E8B93B"/><rect x="94" y="190" width="12" height="10" rx="1" fill="#2B1038"/><g transform="translate(140 144)"><g transform="rotate(-22)"><rect x="-13" y="0" width="26" height="60" rx="13" fill="#C8283B"/><rect x="-14" y="46" width="28" height="12" rx="6" fill="#fff"/></g></g><rect x="157" y="154" width="8" height="14" rx="3" fill="#6A2C91"/><rect x="150" y="166" width="22" height="40" rx="8" fill="#6A2C91"/><ellipse cx="161" cy="153" rx="9" ry="5" fill="#FBEFD9"/><circle cx="161" cy="186" r="8" fill="#fff"/><path d="M162 179l-5 9h4l-2 7 7-10h-4z" fill="#FFB800"/><circle cx="161" cy="198" r="10" fill="#2B1038"/><g transform="translate(60 144)"><g class="acena" transform="rotate(148)"><rect x="-13" y="0" width="26" height="60" rx="13" fill="#C8283B"/><rect x="-14" y="46" width="28" height="12" rx="6" fill="#fff"/><circle cx="0" cy="66" r="10" fill="#2B1038"/></g></g><ellipse cx="100" cy="82" rx="30" ry="32" fill="#F6C9A0"/><path d="M66 86Q64 140 100 148Q136 140 134 86Q122 100 100 100Q78 100 66 86Z" fill="#fff"/><ellipse cx="88" cy="97" rx="14" ry="8" fill="#fff" transform="rotate(14 88 97)"/><ellipse cx="112" cy="97" rx="14" ry="8" fill="#fff" transform="rotate(-14 112 97)"/><circle cx="100" cy="89" r="6.5" fill="#EBA383"/><circle cx="89" cy="77" r="2.8" fill="#2B1038"/><circle cx="111" cy="77" r="2.8" fill="#2B1038"/><path d="M83 71Q89 68 95 71M105 71Q111 68 117 71" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><ellipse cx="100" cy="108" rx="5" ry="3" fill="#C8283B"/><circle cx="79" cy="88" r="6" fill="#F08A8A" opacity=".55"/><circle cx="121" cy="88" r="6" fill="#F08A8A" opacity=".55"/><path d="M64 56Q62 12 106 4Q146 0 154 36Q130 32 138 58Z" fill="#C8283B"/><rect x="60" y="50" width="82" height="16" rx="8" fill="#fff"/><circle cx="154" cy="36" r="9" fill="#fff"/></svg>
     <div class="destaque-info">
@@ -462,7 +462,9 @@ const produtos = [
 
   { id: 4, categoria: "Açaí", nome: "Açaí com Ovomaltine 300 ml", descricao: ".Açaí cremoso com um delicioso creme de Ovomaltine.", preco: 16.99, imagem: "img/acai-ovomaltine.png" },
 
-  { id: 5, categoria: "Açaí", nome: "Açaí com Ninho e Nutella 300 ml", descricao: "Açaí cremoso com a combinação irresistível de Leite Ninho e Nutella.", preco: 16.99, imagem: "img/acai-nutella.png" }
+  { id: 5, categoria: "Açaí", nome: "Açaí com Ninho e Nutella 300 ml", descricao: "Açaí cremoso com a combinação irresistível de Leite Ninho e Nutella.", preco: 16.99, imagem: "img/acai-nutella.png" },
+
+    { id: 6, categoria: "Açaí", nome: "Creme de Oreo 300 ml", descricao: "Creme super cremoso de Oreo, com pedacinhos crocantes de biscoito.", preco: 16.99, imagem: "img/vermelhos/oreo.png" }
 ];
 
 const categorias = [...new Set(produtos.map(p => p.categoria))];
