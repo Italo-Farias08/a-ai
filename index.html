@@ -151,6 +151,8 @@ legend{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
 
 .rodape{background:var(--baga);color:var(--papel);padding:36px 20px;text-align:center}
 .rodape p{opacity:.8;font-size:14px;margin-top:6px}
+.rodape a{color:var(--banana);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.rodape a:hover{filter:brightness(1.15)}
 
 .logo{position:relative}
 
@@ -323,7 +325,7 @@ legend{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
 <footer class="rodape">
   <div class="arvores" aria-hidden="true"><svg viewBox="0 0 40 56" aria-hidden="true"><polygon points="20,2 24,10 22,10 28,20 25,20 33,32 8,32 15,20 12,20 18,10 16,10" fill="#2B8A5A"/><polygon points="20,14 34,38 6,38" fill="#2F9A66"/><polygon points="20,26 38,50 2,50" fill="#38B074"/><rect x="17" y="50" width="6" height="6" fill="#7A4A25"/><polygon points="20,0 21.6,3.6 25.4,4 22.6,6.6 23.4,10.4 20,8.4 16.6,10.4 17.4,6.6 14.6,4 18.4,3.6" fill="#E8B93B"/><circle cx="15" cy="40" r="2" fill="#E0344B"/><circle cx="26" cy="33" r="2" fill="#FFD23F"/><circle cx="22" cy="46" r="2" fill="#4DA3FF"/></svg><svg viewBox="0 0 40 56" aria-hidden="true"><polygon points="20,2 24,10 22,10 28,20 25,20 33,32 8,32 15,20 12,20 18,10 16,10" fill="#2B8A5A"/><polygon points="20,14 34,38 6,38" fill="#2F9A66"/><polygon points="20,26 38,50 2,50" fill="#38B074"/><rect x="17" y="50" width="6" height="6" fill="#7A4A25"/><polygon points="20,0 21.6,3.6 25.4,4 22.6,6.6 23.4,10.4 20,8.4 16.6,10.4 17.4,6.6 14.6,4 18.4,3.6" fill="#E8B93B"/><circle cx="15" cy="40" r="2" fill="#E0344B"/><circle cx="26" cy="33" r="2" fill="#FFD23F"/><circle cx="22" cy="46" r="2" fill="#4DA3FF"/></svg><svg viewBox="0 0 40 56" aria-hidden="true"><polygon points="20,2 24,10 22,10 28,20 25,20 33,32 8,32 15,20 12,20 18,10 16,10" fill="#2B8A5A"/><polygon points="20,14 34,38 6,38" fill="#2F9A66"/><polygon points="20,26 38,50 2,50" fill="#38B074"/><rect x="17" y="50" width="6" height="6" fill="#7A4A25"/><polygon points="20,0 21.6,3.6 25.4,4 22.6,6.6 23.4,10.4 20,8.4 16.6,10.4 17.4,6.6 14.6,4 18.4,3.6" fill="#E8B93B"/><circle cx="15" cy="40" r="2" fill="#E0344B"/><circle cx="26" cy="33" r="2" fill="#FFD23F"/><circle cx="22" cy="46" r="2" fill="#4DA3FF"/></svg></div>
   <strong>Açai Flash</strong>
-  <p>Pedidos pelo WhatsApp (81) 99373-9359</p>
+  <p>Pedidos pelo WhatsApp <a id="linkZapRodape" href="https://wa.me/5581993739359" target="_blank" rel="noopener">(81) 99373-9359</a></p>
   <p class="msg-natal">Feliz Natal! Boas festas para você e sua família.</p>
 </footer>
 
@@ -380,6 +382,11 @@ legend{font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
             <div class="msg-erro">Selecione o bairro.</div>
             <div class="dica-taxa" id="dicaTaxa"></div>
           </div>
+          <div class="campo oculto" id="c-bairroOutro">
+            <label for="bairroOutro">Qual é o seu bairro?</label>
+            <input id="bairroOutro" name="bairroOutro" placeholder="Digite o nome do seu bairro">
+            <div class="msg-erro">Informe o nome do seu bairro.</div>
+          </div>
           <div class="campo" id="c-rua">
             <label for="rua">Rua</label>
             <input id="rua" name="rua" autocomplete="street-address" placeholder="Nome da rua">
@@ -434,8 +441,10 @@ const numeroWhatsapp = "5581993739359";
 const linkInstagram = "https://www.instagram.com/acaiflash.oficial?fqnt=MWF6bzh1NTFnYTg0bA%3D%3D&utm_source=qr";
 const valorMinimoPromocao = 27;
 const descontoEntrega = 5;
+const OUTRO_BAIRRO = "Não achei meu bairro";
 
 const bairros = [
+  { nome: OUTRO_BAIRRO, taxa: null, regra: "nenhuma" },
   ...[
     ["Flores / Águas Claras", 4], ["Cajá", 5], ["Centro", 5], ["Matriz", 6], ["Mangueira", 6],
     ["Livramento", 6], ["Jardim São Pedro", 6], ["Bela Vista", 6], ["Alto José Leal", 7],
@@ -574,9 +583,17 @@ function atualizarDica(info) {
 }
 
 function preencherBairros() {
-  const ordenados = [...bairros].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  // "Não achei meu bairro" fica sempre no topo; os demais seguem em ordem alfabética.
+  const ordenados = bairros
+    .filter(b => b.nome !== OUTRO_BAIRRO)
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
   $("bairro").innerHTML = '<option value="">Selecione seu bairro</option>' +
+    `<option value="${OUTRO_BAIRRO}">${OUTRO_BAIRRO}</option>` +
     ordenados.map(b => `<option value="${b.nome}">${b.nome}</option>`).join("");
+}
+
+function atualizarCampoBairroOutro() {
+  $("c-bairroOutro").classList.toggle("oculto", $("bairro").value !== OUTRO_BAIRRO);
 }
 
 function atualizarCarrinho() {
@@ -651,13 +668,15 @@ function marcarErro(idCampo, invalido) {
 
 function validar() {
   const entrega = entregaSelecionada();
+  const outroBairro = $("bairro").value === OUTRO_BAIRRO;
   const telefone = $("telefone").value.replace(/\D/g, "");
   const erros = [
     marcarErro("c-nome", $("nome").value.trim().length < 2),
     marcarErro("c-telefone", telefone.length < 10 || telefone.length > 11),
     marcarErro("c-rua", entrega && !$("rua").value.trim()),
     marcarErro("c-numero", entrega && !$("numero").value.trim()),
-    marcarErro("c-bairro", entrega && !$("bairro").value.trim())
+    marcarErro("c-bairro", entrega && !$("bairro").value.trim()),
+    marcarErro("c-bairroOutro", entrega && outroBairro && !$("bairroOutro").value.trim())
   ];
   return !erros.some(Boolean);
 }
@@ -692,7 +711,11 @@ function montarMensagem() {
   if (entrega) {
     linhas.push("*Entrega*");
     linhas.push(`Endereço: ${$("rua").value.trim()}, ${$("numero").value.trim()}`);
-    linhas.push(`Bairro: ${$("bairro").value}`);
+    if ($("bairro").value === OUTRO_BAIRRO) {
+      linhas.push(`Bairro: ${$("bairroOutro").value.trim()} (fora da lista, taxa a combinar)`);
+    } else {
+      linhas.push(`Bairro: ${$("bairro").value}`);
+    }
     if ($("complemento").value.trim()) linhas.push(`Complemento: ${$("complemento").value.trim()}`);
   } else {
     linhas.push("*Retirada na loja*");
@@ -774,7 +797,10 @@ document.querySelectorAll(".campo input, .campo select").forEach(i => i.addEvent
   if (campo) campo.classList.remove("invalido");
 }));
 
-$("bairro").addEventListener("change", atualizarCarrinho);
+$("bairro").addEventListener("change", () => {
+  atualizarCampoBairroOutro();
+  atualizarCarrinho();
+});
 $("abrirCarrinho").addEventListener("click", abrirGaveta);
 $("barraMobile").addEventListener("click", abrirGaveta);
 $("fechar").addEventListener("click", fecharGaveta);
@@ -783,6 +809,7 @@ $("enviar").addEventListener("click", enviarPedido);
 document.addEventListener("keydown", e => { if (e.key === "Escape") fecharGaveta(); });
 
 $("linkInsta").href = linkInstagram;
+$("linkZapRodape").href = `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent("Olá! Vim pelo site da Açai Flash.")}`;
 
 preencherBairros();
 
