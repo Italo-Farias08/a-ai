@@ -502,6 +502,26 @@ const produtos = [
   { id: 6, categoria: "Açaí", nome: "CREME DE ÓREO - 300ML", descricao: "Creme super cremoso de Oreo, com pedacinhos crocantes de biscoito.", preco: 16.99, imagem: "img/oreo.png" }
 ];
 
+// Promoção do dia (id do produto: preço promocional)
+const promocao = { 2: 12.99, 4: 14.99, 5: 14.99 };
+const fimPromocao = new Date("2026-12-29T23:59:59-03:00");
+
+if (new Date() <= fimPromocao) {
+  produtos.forEach(p => {
+    if (promocao[p.id]) {
+      p.precoDe = p.preco;
+      p.preco = promocao[p.id];
+    }
+  });
+}
+
+function precoHTML(p) {
+  const antigo = p.precoDe
+    ? `<s style="opacity:.55;font-size:.75em;font-weight:600;margin-right:6px">${moeda(p.precoDe)}</s>`
+    : "";
+  return antigo + moeda(p.preco);
+}
+
 const categorias = [...new Set(produtos.map(p => p.categoria))];
 let categoriaAtual = categorias[0];
 let carrinho = {};
@@ -541,7 +561,7 @@ function desenharLista() {
         <h3>${p.nome}</h3>
         <p>${p.descricao}</p>
         <div class="item-base">
-          <span class="preco">${moeda(p.preco)}</span>
+          <span class="preco">${precoHTML(p)}</span>
           <button class="btn-add" data-add="${p.id}">Adicionar</button>
         </div>
       </div>
@@ -815,7 +835,7 @@ preencherBairros();
 
 const destaque = produtos.find(p => p.id === 5);
 $("destaqueNome").textContent = destaque.nome;
-$("destaquePreco").textContent = moeda(destaque.preco);
+$("destaquePreco").innerHTML = precoHTML(destaque);
 $("pedirDestaque").addEventListener("click", () => {
   carrinho[destaque.id] = (carrinho[destaque.id] || 0) + 1;
   atualizarCarrinho();
